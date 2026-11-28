@@ -1,0 +1,10 @@
+# ESPHome build output
+.esphome/
+**/.esphome/
+secrets.yaml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+tmp/

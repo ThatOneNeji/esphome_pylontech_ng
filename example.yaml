@@ -1,0 +1,46 @@
+# Minimal example that builds the component from this repo.
+# Usage: esphome compile example.yaml
+esphome:
+  name: pylontech-dev
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [pylontech]
+
+uart:
+  id: uart_bus
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 115200
+
+pylontech:
+  - id: pylontech0
+    uart_id: uart_bus
+    update_interval: 10s
+
+sensor:
+  - platform: pylontech
+    pylontech_id: pylontech0
+    battery: 1
+    voltage:
+      name: "Battery1 Voltage"
+    current:
+      name: "Battery1 Current"
+    coulomb:
+      name: "Battery1 State of Charge"
+
+text_sensor:
+  - platform: pylontech
+    pylontech_id: pylontech0
+    battery: 1
+    base_state:
+      name: "Battery1 Base State"
