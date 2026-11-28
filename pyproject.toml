@@ -1,0 +1,13 @@
+# Ruff settings copied from ESPHome's pyproject.toml, so code here is formatted and import-sorted
+# the same way as upstream and diffs against esphome/components/pylontech stay clean.
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = [
+  "esphome",
+  "tests",
+]
+combine-as-imports = true
+split-on-trailing-comma = false
